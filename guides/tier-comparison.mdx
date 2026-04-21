@@ -1,0 +1,171 @@
+---
+title: Tier Comparison
+description: Compare RewardLayers API plans and choose the right one for your needs
+---
+
+## Plans overview
+
+| Feature | Starter ($99/mo) | Growth ($499/mo) | Business ($2,999/mo) | Enterprise (Custom) |
+|---------|:-----------------:|:----------------:|:--------------------:|:-------------------:|
+| Store search | Yes | Yes | Yes | Yes |
+| Store details | Yes | Yes | Yes | Yes |
+| Store metadata (base) | Yes | Yes | Yes | Yes |
+| Store metadata (full) | - | Yes | Yes | Yes |
+| Store metadata (extended) | - | - | Yes | Yes |
+| Related stores | 3 max | 10 max | 20 max | 20 max |
+| Store Logo | Yes | Yes | Yes | Yes |
+| Credit cards (search) | Yes | Yes | Yes | Yes |
+| Credit card details (base) | Yes | Yes | Yes | Yes |
+| Credit card details (full) | - | Yes | Yes | Yes |
+| Portal rates | Yes | Yes | Yes | Yes |
+| Portal list | Yes | Yes | Yes | Yes |
+| Categories + details | Yes | Yes | Yes | Yes |
+| Usage stats | Yes | Yes | Yes | Yes |
+| **Stack computation** | - | Yes | Yes | Yes |
+| **Gift card data** | - | Yes | Yes | Yes |
+| **Hot deals feed** | - | Yes | Yes | Yes |
+| **MCP server (AI agents)** | Yes | Yes | Yes | Yes |
+| **Card-linked offers** | - | - | Yes | Yes |
+| **Deal signals** | - | - | Yes | Yes |
+| **Historical rates** | - | - | Yes | Yes |
+| **Gift card history + baselines** | - | - | Yes | Yes |
+| **Reward profiles** | - | - | Yes | Yes |
+| **Portfolio optimizer** | - | - | Yes | Yes |
+
+## Rate limits
+
+| Resource | Starter | Growth | Business | Enterprise |
+|----------|:-------:|:------:|:--------:|:----------:|
+| Requests/minute | 20 | 100 | 200 | 500 |
+| Monthly requests | 15,000 | 150,000 | 500,000 | Unlimited |
+| Unique slugs/day | 50 | 300 | 1,000 | 5,000 |
+| Search requests/min | 30 | 30 | 30 | 30 |
+| Enrichment requests/min | 60 | 60 | 60 | 60 |
+| Compute requests/min | 20 | 20 | 20 | 20 |
+| Reference requests/min | 10 | 10 | 10 | 10 |
+
+## Permissions
+
+Each tier includes specific RBAC permissions that control access to API features:
+
+### Starter
+- `rates.read` — Portal cashback rates
+- `stores.read` — Store search and details
+- `cards.read` — Credit card search and basic details
+- `reference.read` — Portal and category reference data
+
+### Growth (all Starter permissions plus)
+- `stack.compute` — Stack computation
+- `giftcards.read` — Gift card discounts
+- `deals.read` — Hot deals feed
+- `meta.full` — Full store metadata (tagline, description, keywords, etc.)
+
+### Business (all Growth permissions plus)
+- `clo.read` — Card-linked offers
+- `signals.read` — Deal signals and trends
+- `history.read` — Historical rate data, gift card history, and baselines
+- `profile.read` — Reward strategy profiles
+- `portfolio.optimize` — Multi-store card portfolio optimization (`POST /v1/optimize`)
+- `meta.extended` — Extended metadata (domains, subBrands, storeType, etc.)
+
+### Enterprise
+Same permissions as Business. Enterprise is differentiated by higher rate limits,
+unlimited monthly credits, and custom SLAs.
+
+## Progressive field disclosure
+
+Some endpoints return different levels of detail based on your permissions:
+
+### Store metadata (`/v1/stores/{slug}/meta`)
+- **Base** (all tiers): `slug`, `name`, `domain`, `logoUrl`, `category`
+- **Full** (`meta.full`): adds `tagline`, `description`, `primaryProduct`, `keywords`, `merchantType`, `isAggregator`
+- **Extended** (`meta.extended`): adds `longTailKeywords`, `domains`, `storeType`, `subBrands`
+
+### Card details (`/v1/cards/{id}`)
+- **Base** (all tiers): `id`, `name`, `bank`, `processor`, `imageUrl`
+- **Full** (`meta.full`): adds `annualFee`, `rewardType`, `signupBonus`, `categories`
+
+### Related stores (`/v1/stores/{slug}/related`)
+- **Base**: max 3 related stores
+- **Full** (`meta.full`): max 10
+- **Extended** (`meta.extended`): max 20
+
+## Choosing the right tier
+
+### Starter ($99/mo)
+
+Best for:
+- Browser extensions showing cashback rates at checkout
+- Simple "best rate" comparison widgets
+- Hobby projects exploring cashback data
+- Apps displaying store logos and metadata
+
+You get access to store search, portal cashback rates, basic store metadata, credit cards,
+logo proxy, and reference data. Enough to build a polished cashback comparison tool.
+Includes a **3-day free trial** — enter a card to start, and you won't be charged until the trial ends.
+
+### Growth ($499/mo)
+
+Best for:
+- Full-featured savings apps with stack optimization
+- Deal aggregation sites needing hot deals and gift card data
+- Fintech apps offering rewards advice
+- Affiliate content sites with dynamic deal data
+
+The **stack computation endpoint** computes optimal multi-layer savings
+(portal + card + gift card) for any store. **Full metadata** gives you rich
+store descriptions and keywords for SEO.
+
+### Business ($2,999/mo)
+
+Best for:
+- Platforms that need card-linked offer and deal signal intelligence
+- Research and analytics platforms needing historical trend data
+- Companies building comprehensive rewards optimization features
+- Products requiring the full data surface with high throughput
+
+Everything in Growth plus **card-linked offers**, **deal signals**, **historical rates**
+(including gift card discount history and baselines), **reward profiles**, **portfolio
+optimization** (`POST /v1/optimize`), and **extended metadata**. This is the full data
+platform with 200 req/min and 500k monthly credits.
+
+### Enterprise (Custom pricing)
+
+Best for:
+- Large-scale platforms processing tens of thousands of daily lookups
+- Financial institutions with compliance and SLA requirements
+- Companies needing dedicated support and custom integrations
+
+Same complete data access as Business, with 500 req/min, unlimited monthly credits,
+5,000 daily unique slugs, and custom SLAs. Contact us to discuss your needs.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Can I switch tiers?">
+    Yes, upgrade or downgrade anytime from the Stripe billing portal
+    (linked in your Dashboard). Changes take effect immediately.
+  </Accordion>
+
+  <Accordion title="What happens if I exceed my daily limit?">
+    Requests beyond your monthly cap are billed as overage at your tier's rate.
+    Exceeding per-minute or slug limits returns 429 — you are not charged for rejected requests.
+  </Accordion>
+
+  <Accordion title="Is there a free trial?">
+    Yes. The Starter tier includes a **3-day free trial**. Enter your payment details
+    to start — you won't be charged until the trial ends. If you cancel before the trial
+    is over, you pay nothing.
+  </Accordion>
+
+  <Accordion title="How do I get an Enterprise plan?">
+    Enterprise plans are custom-priced based on your volume and requirements.
+    Contact us at enterprise@rewardlayers.com to discuss.
+  </Accordion>
+
+  <Accordion title="Why do some fields only appear on higher tiers?">
+    Progressive field disclosure protects our data while giving every tier access
+    to the core functionality they need. Higher tiers get richer data for more
+    advanced use cases.
+  </Accordion>
+</AccordionGroup>

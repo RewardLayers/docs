@@ -1,0 +1,52 @@
+---
+title: Versioning
+description: API versioning policy, backwards compatibility, and deprecation process
+---
+
+# Versioning
+
+The RewardLayers API uses URL-based versioning. All endpoints are prefixed with `/v1`.
+
+## Stability Promise
+
+Within a major version (`/v1`):
+
+- **No breaking changes** to existing response fields or request parameters
+- **New fields** may be added to responses at any time (your code should ignore unknown fields)
+- **New endpoints** may be added at any time
+- **New query parameters** may be added with sensible defaults
+
+## What Counts as a Breaking Change
+
+- Removing or renaming a response field
+- Changing a field's type (e.g., `number` to `string`)
+- Removing an endpoint
+- Changing the required/optional status of a request parameter
+- Changing authentication requirements for an existing endpoint
+
+## Deprecation Process
+
+When a breaking change is planned:
+
+1. **Announcement** — The changelog and this page will document the upcoming change at least 30 days in advance
+2. **Deprecation headers** — Affected endpoints will return `Deprecation` and `Sunset` HTTP headers
+3. **New version** — The replacement endpoint or version will be available before the old one is removed
+4. **Removal** — The deprecated endpoint is removed after the sunset date
+
+## SDK Versioning
+
+The `@rewardlayers/sdk` package follows [semver](https://semver.org/). SDK major versions track API major versions:
+
+| SDK Version | API Version |
+|-------------|-------------|
+| `0.x`       | `/v1` (pre-release) |
+| `1.x`       | `/v1` (stable) |
+
+## Current Version
+
+```
+GET /v1/health
+→ { "status": "ok", "version": "1.0.0" }
+```
+
+The `version` field in health responses reflects the current API version.

@@ -1,0 +1,59 @@
+---
+title: Changelog
+description: Release history and breaking changes for the RewardLayers API
+---
+
+# Changelog
+
+All notable changes to the RewardLayers API are documented here.
+
+## v1.1.0 — Portfolio, history, and AI agents
+
+**Released:** April 2026
+
+### New endpoints
+
+- **`POST /v1/optimize`** — Portfolio optimizer. For a list of target stores, returns the best card assignment from your portfolio plus the full stack breakdown per store. Business+ only.
+- **`GET /v1/giftcards/{slug}/history`** — Discount history for a gift card brand with 7d/30d/1yr duration-weighted baselines. Business+ only.
+- **`POST /mcp`** — Model Context Protocol server so AI agents (Claude Desktop, Cursor, ChatGPT) can query RewardLayers using your API key. See the [MCP setup guide](/guides/mcp).
+
+### Changed
+
+- **`GET /v1/cards`** now accepts `earnsOn` and `minRate` query params — filter cards that earn bonus rewards on a specific category (e.g., `earnsOn=Groceries&minRate=3`). When `earnsOn` is provided the response includes `matchedCategory` per card. `q` is now optional but at least one of `q` or `earnsOn` is required.
+
+### SDK
+
+- `@rewardlayers/sdk` adds `stack.optimize()`, `giftcards.history()`, and `earnsOn`/`minRate` support on `cards.search()`.
+
+## v1.0.0 — Initial Release
+
+**Released:** April 2026
+
+### Endpoints
+
+- **Stores** — Search, detail, metadata, related stores, signals, and profiles
+- **Rates** — Portal cashback rates and rate history (Business+)
+- **Stack** — Multi-layer cashback stack computation with optional personalized card portfolio
+- **Gift Cards** — Gift card discount lookups per store
+- **CLO** — Card-linked offer data per store
+- **Deals** — Hot deals feed with deal scores and heat tiers
+- **Cards** — Credit card search and detail with category rewards
+- **Reference** — Portal list, category taxonomy, and usage stats
+- **Utilities** — Health check and logo proxy
+
+### Features
+
+- **Personalized stacks** — Pass your credit card portfolio to `POST /v1/stack` to get a stack optimized for your actual cards instead of the theoretical best
+- **RBAC permissions** — Granular access control per tier (Starter, Growth, Business, Enterprise)
+- **Rate limiting** — Per-minute burst limits and daily slug quotas via Unkey
+- **Progressive field disclosure** — Higher tiers unlock richer metadata fields
+- **Response watermarking** — Text fields contain invisible fingerprints tied to your API key
+- **Logo proxy** — `/v1/logo/{domain}` serves high-quality store logos without authentication
+- **TypeScript SDK** — `@rewardlayers/sdk` with full type safety from the OpenAPI spec
+
+### Infrastructure
+
+- Cloudflare Workers for edge-level latency
+- D1 database with data refreshed daily
+- Stripe-based metered billing with usage reported via cron
+- Interactive API playground in docs

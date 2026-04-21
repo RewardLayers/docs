@@ -1,0 +1,78 @@
+---
+title: Rate Limiting
+description: How to handle rate limits and optimize your API usage
+---
+
+## Limits by tier
+
+Every API key has a per-minute request limit and monthly request credit based on your plan:
+
+| Tier | Monthly credits | Per-minute limit |
+|------|----------------|------------------|
+| **Starter** ($99/mo) | 15,000 | 20 |
+| **Growth** ($499/mo) | 150,000 | 100 |
+| **Business** ($2,999/mo) | 500,000 | 200 |
+| **Enterprise** (Custom) | Unlimited | 500 |
+
+Usage beyond your included monthly credits is billed as metered overage on your Stripe invoice.
+
+## Handling 429 responses
+
+When you exceed a limit, the API returns `429 Too Many Requests`:
+
+```json
+{
+  "type": "https://rewardlayers.com/errors/rate-limited",
+  "title": "Too Many Requests",
+  "status": 429,
+  "detail": "Rate limit exceeded. Try again shortly."
+}
+```
+
+Use exponential backoff when retrying:
+
+```javascript
+async function fetchWithRetry(url, options, maxRetries = 3) {
+  for (let i = 0; i < maxRetries; i++) {
+    const res = await fetch(url, options)
+    if (res.status !== 429) return res
+    await new Promise(r => setTimeout(r, Math.pow(2, i) * 1000))
+  }
+  throw new Error('Rate limited after max retries')
+}
+```
+
+## Cache with validUntil
+
+Rate and deal responses include a `validUntil` timestamp. Cache responses until that time
+to minimize calls:
+
+```javascript
+const data = await response.json()
+cache.set(`rates:${slug}`, data, {
+  ttl: new Date(data.validUntil) - Date.now()
+})
+```
+
+## Check your usage
+
+Use `GET /v1/usage` to see your remaining credits and current limits:
+
+```bash
+curl https://api.rewardlayers.com/v1/usage \
+  -H "Authorization: Bearer rb_YOUR_API_KEY"
+```
+
+```json
+{
+  "tier": "growth",
+  "keyId": "key_...",
+  "credits": {
+    "remaining": 149753,
+    "refill": { "amount": 150000, "interval": "monthly" }
+  },
+  "ratelimits": [
+    { "name": "requests", "limit": 100, "remaining": 98, "reset": 1713200000000 }
+  ]
+}
+```

@@ -1,0 +1,16 @@
+{
+  "name": "rewardlayers-docs",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "predev": "node scripts/prebuild.mjs --dev",
+    "dev": "mintlify dev --port 3333",
+    "prebuild": "node scripts/prebuild.mjs --prod",
+    "build": "mintlify build",
+    "validate": "mintlify validate",
+    "sync": "node scripts/prebuild.mjs --prod && node scripts/sync.mjs"
+  },
+  "devDependencies": {
+    "mintlify": "^4"
+  }
+}

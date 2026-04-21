@@ -1,0 +1,164 @@
+---
+title: Quickstart
+description: Get your API key and make your first request in 2 minutes
+---
+
+import { SITE_URL, API_URL, DASHBOARD_URL } from '/snippets/urls.mdx';
+
+## 1. Get your API key
+
+Sign up at <a href={SITE_URL}>rewardlayers.com</a> and subscribe to a plan. Your API key
+will appear in the <a href={DASHBOARD_URL}>Dashboard</a>.
+
+API keys are prefixed with `rb_` and look like:
+
+```
+rb_2fK8j9mN3pQ7rS1tU6vW4xY0zA5bC8dE
+```
+
+## 2. Search for a store
+
+```bash
+curl "https://api.rewardlayers.com/v1/stores/search?q=nike&limit=3" \
+  -H "Authorization: Bearer rb_YOUR_API_KEY"
+```
+
+```json
+{
+  "results": [
+    {
+      "slug": "nike",
+      "name": "Nike",
+      "domain": "nike.com",
+      "category": "Clothing & Apparel"
+    }
+  ],
+  "hasMore": false,
+  "page": 1,
+  "limit": 3
+}
+```
+
+## 3. Get cashback rates
+
+Use the store slug to look up portal cashback rates:
+
+```bash
+curl "https://api.rewardlayers.com/v1/rates/nike" \
+  -H "Authorization: Bearer rb_YOUR_API_KEY"
+```
+
+```json
+{
+  "slug": "nike",
+  "rates": [
+    { "portal": "Rakuten", "rate": "8%", "rateType": "percent", "rateValue": 8 },
+    { "portal": "TopCashback", "rate": "6%", "rateType": "percent", "rateValue": 6 }
+  ],
+  "portalCount": 12,
+  "validUntil": "2026-04-15T14:00:00.000Z"
+}
+```
+
+## 4. Compute a stack (Growth+)
+
+The stack endpoint returns precomputed optimal multi-layer savings:
+
+```bash
+curl -X POST "https://api.rewardlayers.com/v1/stack" \
+  -H "Authorization: Bearer rb_YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "store": "nike" }'
+```
+
+```json
+{
+  "slug": "nike",
+  "name": "Nike",
+  "domain": "nike.com",
+  "normalizedPercentValue": 11.5,
+  "totalBonusValue": 11.5,
+  "layerCount": 2,
+  "portalRate": 8,
+  "portalRateDisplay": "8%",
+  "bestOfferRate": 3.5,
+  "hasGiftCard": true,
+  "breakdown": [
+    { "source": "Rakuten", "originalValue": "8%", "normalizedValue": "8%", "layer": "portal" },
+    { "source": "Chase Offers", "originalValue": "3.5%", "normalizedValue": "3.5%", "layer": "offer" }
+  ],
+  "validUntil": "2026-04-15T14:00:00.000Z"
+}
+```
+
+## 5. Personalized stack with your cards
+
+Pass your credit card IDs to get a stack optimized for your actual portfolio:
+
+```bash
+curl -X POST "https://api.rewardlayers.com/v1/stack" \
+  -H "Authorization: Bearer rb_YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "store": "nike", "cards": ["chase-freedom-flex", "amex-gold"] }'
+```
+
+The response includes a `personalized: true` flag and a `cloDisclaimer` noting that CLO
+offers are based on aggregated data.
+
+## TypeScript SDK
+
+Install the SDK for type-safe API access:
+
+```bash
+npm install @rewardlayers/sdk
+```
+
+```typescript
+import { RewardLayers } from '@rewardlayers/sdk'
+
+const rl = new RewardLayers({ apiKey: 'rb_YOUR_API_KEY' })
+
+const { data: search } = await rl.stores.search({ query: { q: 'nike' } })
+const { data: rates } = await rl.rates.get('nike')
+const { data: stack } = await rl.stack.compute({
+  body: { store: 'nike', cards: ['chase-freedom-flex'] },
+})
+```
+
+## 6. Find the best card for a category
+
+Filter cards that earn bonus rewards on a specific category:
+
+```bash
+curl "https://api.rewardlayers.com/v1/cards?earnsOn=Groceries&minRate=3&limit=5" \
+  -H "Authorization: Bearer rb_YOUR_API_KEY"
+```
+
+The response ranks cards by matching reward rate and includes a `matchedCategory` field per card.
+
+## 7. Optimize your portfolio (Business+)
+
+Given your cards, `POST /v1/optimize` returns the best card assignment for each store:
+
+```bash
+curl -X POST "https://api.rewardlayers.com/v1/optimize" \
+  -H "Authorization: Bearer rb_YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "cards": ["chase-freedom-flex", "amex-gold"], "stores": ["nike", "amazon", "target"] }'
+```
+
+Pass `mode: "byCard"` to instead group results by card (see which stores each card wins on).
+
+## 8. Use with AI agents (MCP)
+
+The [MCP server](/guides/mcp) exposes every tool above to Claude Desktop, Cursor, ChatGPT, and
+any MCP-compatible client. Point your agent at `https://api.rewardlayers.com/mcp` with your
+API key and the agent can search stores, compute stacks, and optimize portfolios autonomously.
+
+## Next steps
+
+- Read the [Authentication guide](/guides/authentication) for best practices
+- Explore the [full API Reference](/api-reference)
+- Check [rate limits](/guides/rate-limiting) for your tier
+- Review the [Versioning policy](/guides/versioning) for stability guarantees
+- Connect AI agents via the [MCP server](/guides/mcp)

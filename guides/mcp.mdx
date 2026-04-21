@@ -1,0 +1,153 @@
+---
+title: MCP Server
+description: Connect AI agents (Claude, Cursor, ChatGPT) to RewardLayers via the Model Context Protocol
+---
+
+import { API_URL, SITE_URL, KEYS_URL } from '/snippets/urls.mdx';
+
+RewardLayers exposes a **Model Context Protocol (MCP) server** so AI agents can search stores,
+compute stacks, and optimize card portfolios on your behalf — using your API key for auth,
+rate limits, and permissions.
+
+<Info>
+  MCP is available on all paid tiers. Tool access is gated by your tier's permissions — for
+  example, `optimize_portfolio` requires Business+.
+</Info>
+
+## Endpoint
+
+<CodeGroup>
+```bash Production
+POST https://api.rewardlayers.com/mcp
+```
+
+```bash Dev
+POST http://localhost:8787/mcp
+```
+</CodeGroup>
+
+Transport: **streamable HTTP** (JSON-RPC 2.0)
+Auth: `Authorization: Bearer rb_YOUR_API_KEY`
+
+## Available tools
+
+| Tool | Description | Required tier |
+|------|-------------|---------------|
+| `search_stores` | Search stores by name or slug | Starter+ |
+| `get_store` | Get store metadata — base fields for Starter+, full metadata for Growth+, extended fields for Business+ | Starter+ |
+| `get_rates` | Get portal cashback rates for a store | Starter+ |
+| `compute_stack` | Optimal multi-layer stack (optionally personalized) | Growth+ |
+| `optimize_portfolio` | Best card per store across your portfolio | Business+ |
+| `search_cards` | Search cards by name/bank or bonus category | Starter+ |
+| `get_gift_cards` | Gift card discount providers for a store | Growth+ |
+| `get_gift_card_history` | Discount history + baselines for a gift card brand | Business+ |
+| `get_hot_deals` | Current hot deals sorted by deal score | Growth+ |
+
+## Claude Desktop
+
+Add the following to `~/.claude_desktop_config.json` (macOS/Linux) or
+`%APPDATA%\Claude\claude_desktop_config.json` (Windows):
+
+```json
+{
+  "mcpServers": {
+    "rewardlayers": {
+      "type": "http",
+      "url": "https://api.rewardlayers.com/mcp",
+      "headers": {
+        "Authorization": "Bearer rb_YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
+Restart Claude Desktop. You should see the RewardLayers tools appear in the MCP tool picker.
+
+## Cursor
+
+Add the following to `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "rewardlayers": {
+      "type": "http",
+      "url": "https://api.rewardlayers.com/mcp",
+      "headers": {
+        "Authorization": "Bearer rb_YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
+Restart Cursor (or reload the MCP panel) and the tools will be available to the agent.
+
+## ChatGPT (Custom GPT / MCP connectors)
+
+In the ChatGPT connector configuration:
+
+- **URL:** `https://api.rewardlayers.com/mcp`
+- **Auth:** HTTP header `Authorization: Bearer rb_YOUR_API_KEY`
+- **Protocol:** MCP (streamable HTTP)
+
+## Raw HTTP usage
+
+The MCP server accepts standard JSON-RPC 2.0 requests. Useful for debugging or embedding
+into custom agent frameworks.
+
+### List tools
+
+```bash
+curl -X POST https://api.rewardlayers.com/mcp \
+  -H "Authorization: Bearer rb_YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+### Call a tool
+
+```bash
+curl -X POST https://api.rewardlayers.com/mcp \
+  -H "Authorization: Bearer rb_YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+      "name": "compute_stack",
+      "arguments": { "store": "nike", "cards": ["chase_freedom_flex"] }
+    }
+  }'
+```
+
+## Rate limits & permissions
+
+Every MCP HTTP request runs through the same Unkey verification as a direct API request:
+
+- **Rate limits** — the `/mcp` endpoint shares the `compute` bucket (see [Rate limits](/guides/rate-limiting))
+- **Credit usage** — one monthly credit is deducted per HTTP request to `/mcp`, regardless of how many JSON-RPC calls you batch
+- **Permissions** — tools you don't have access to return an MCP tool result with `isError: true` and a message explaining the missing permission (not an HTTP error)
+- **Slug quota** — slug tracking runs on the `/v1/...` routes, not on `/mcp`. Tools that take a `slug` are bounded only by request rate + monthly credits
+
+## Getting your API key
+
+1. Subscribe on <a href={SITE_URL}>rewardlayers.com</a>
+2. Copy your key from the <a href={KEYS_URL}>API Keys page</a>
+3. Paste it into your MCP client config
+
+## Troubleshooting
+
+**Tools don't appear in my client**
+Confirm the `Authorization` header is sent. Some clients expect `headers` under a different key — check your client's MCP docs.
+
+**`isError: true` in tool responses**
+The HTTP call succeeded but the tool itself failed. This covers all tool-level errors including store-not-found, invalid arguments, and missing permissions for the requested tool. The error `text` explains the cause.
+
+**401 errors on `/mcp`**
+Your API key is missing or invalid. Check the `Authorization: Bearer ...` header in your MCP client config and verify the key on the [dashboard](https://rewardlayers.com/dashboard/keys).
+
+**Upgrading tiers**
+Missing tool permissions surface as `isError: true` responses, not HTTP 403. To unlock a tool for your agent, upgrade on the [pricing page](https://rewardlayers.com/pricing).

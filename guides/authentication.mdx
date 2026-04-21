@@ -1,0 +1,68 @@
+---
+title: Authentication
+description: How to authenticate with the RewardLayers API
+---
+
+import { SITE_URL, DASHBOARD_URL } from '/snippets/urls.mdx';
+
+## API Key Authentication
+
+All API requests require a valid API key in the `Authorization` header:
+
+```
+Authorization: Bearer rb_YOUR_API_KEY
+```
+
+### Getting your API key
+
+1. Sign up at <a href={SITE_URL}>rewardlayers.com</a>
+2. Choose a plan (Starter, Growth, Business, or Enterprise)
+3. Your API key appears in the <a href={DASHBOARD_URL}>Dashboard</a>
+
+### Key format
+
+API keys are prefixed with `rb_` followed by a random string. Example:
+
+```
+rb_2fK8j9mN3pQ7rS1tU6vW4xY0zA5bC8dE
+```
+
+### Security best practices
+
+<Warning>
+  Never expose your API key in client-side code, public repositories, or browser requests.
+  Always call the API from your backend server.
+</Warning>
+
+- **Store keys in environment variables** — never hardcode them
+- **Use server-side requests only** — do not call the API from browser JavaScript
+- **Rotate keys if compromised** — revoke the old key in the Dashboard and subscribe again
+- **Use the minimum tier** — only upgrade when you need the additional endpoints
+
+### Error responses
+
+If your key is invalid, expired, or rate-limited, you'll receive a structured error:
+
+```json
+{
+  "type": "https://rewardlayers.com/errors/unauthorized",
+  "title": "Unauthorized",
+  "status": 401,
+  "detail": "Invalid API key: INVALID"
+}
+```
+
+| Status | Meaning |
+|--------|---------|
+| `401`  | Missing or invalid API key |
+| `403`  | Key is valid but your tier doesn't have access to this endpoint |
+| `429`  | Rate limit exceeded — wait and retry with exponential backoff |
+
+### Dashboard
+
+The <a href={DASHBOARD_URL}>Developer Dashboard</a> shows:
+
+- Your API key (with copy button)
+- Monthly credits remaining and current rate limits
+- Tier information
+- Billing management link

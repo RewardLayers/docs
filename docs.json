@@ -1,0 +1,292 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "luma",
+  "name": "RewardLayers API",
+  "description": "Cashback & rewards intelligence API — rates, card-linked offers, gift card deals, and multi-layer stacking across {{storeCount}} stores.",
+  "colors": {
+    "primary": "#22c55e",
+    "light": "#4ade80",
+    "dark": "#16a34a"
+  },
+  "favicon": "/favicon.svg",
+  "appearance": {
+    "default": "dark"
+  },
+  "background": {
+    "decoration": "gradient"
+  },
+  "variables": {
+    "storeCount": "50,000+",
+    "storeLabel": "Stores",
+    "portalCount": "50+",
+    "portalLabel": "Cashback Portals",
+    "creditCardCount": "270+",
+    "creditCardLabel": "Credit Cards",
+    "giftCardProviderCount": "15+",
+    "giftCardProviderLabel": "Gift Card Providers",
+    "cloNetworkCount": "6+",
+    "cloNetworkLabel": "CLO Networks"
+  },
+  "styling": {
+    "codeblocks": "dark"
+  },
+  "fonts": {
+    "family": "Inter"
+  },
+  "search": {
+    "prompt": "Search docs or ask a question..."
+  },
+  "contextual": {
+    "options": [
+      "assistant",
+      "copy",
+      "view",
+      "cursor",
+      "claude",
+      "chatgpt"
+    ],
+    "display": "header"
+  },
+  "metadata": {
+    "timestamp": true
+  },
+  "seo": {
+    "indexing": "navigable"
+  },
+  "icons": {
+    "library": "lucide"
+  },
+  "navigation": {
+    "anchors": [
+      {
+        "anchor": "Documentation",
+        "icon": "book-open",
+        "tabs": [
+          {
+            "tab": "Documentation",
+            "groups": [
+              {
+                "group": "Getting Started",
+                "pages": [
+                  "introduction",
+                  "quickstart"
+                ]
+              },
+              {
+                "group": "Guides",
+                "pages": [
+                  "guides/authentication",
+                  "guides/rate-limiting",
+                  "guides/tier-comparison",
+                  "guides/versioning",
+                  "guides/mcp"
+                ]
+              },
+              {
+                "group": "Legal",
+                "pages": [
+                  "legal/terms",
+                  "legal/privacy"
+                ]
+              },
+              {
+                "group": "Changelog",
+                "pages": [
+                  "changelog"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "API Reference",
+            "groups": [
+              {
+                "group": "Stores",
+                "openapi": "openapi.json",
+                "pages": [
+                  "GET /v1/stores/search",
+                  "GET /v1/stores/{slug}",
+                  "GET /v1/stores/{slug}/meta",
+                  "GET /v1/stores/{slug}/related",
+                  "GET /v1/stores/{slug}/signals",
+                  "GET /v1/stores/{slug}/profile"
+                ]
+              },
+              {
+                "group": "Rates",
+                "openapi": "openapi.json",
+                "pages": [
+                  "GET /v1/rates/{slug}",
+                  "GET /v1/rates/{slug}/history"
+                ]
+              },
+              {
+                "group": "Stack",
+                "openapi": "openapi.json",
+                "pages": [
+                  "POST /v1/stack",
+                  "POST /v1/optimize"
+                ]
+              },
+              {
+                "group": "Gift Cards & CLO",
+                "openapi": "openapi.json",
+                "pages": [
+                  "GET /v1/giftcards/{slug}",
+                  "GET /v1/giftcards/{slug}/history",
+                  "GET /v1/clo/{slug}"
+                ]
+              },
+              {
+                "group": "Deals",
+                "openapi": "openapi.json",
+                "pages": [
+                  "GET /v1/deals/hot"
+                ]
+              },
+              {
+                "group": "Cards",
+                "openapi": "openapi.json",
+                "pages": [
+                  "GET /v1/cards",
+                  "GET /v1/cards/{id}"
+                ]
+              },
+              {
+                "group": "Reference",
+                "openapi": "openapi.json",
+                "pages": [
+                  "GET /v1/portals",
+                  "GET /v1/categories",
+                  "GET /v1/categories/{slug}",
+                  "GET /v1/usage"
+                ]
+              },
+              {
+                "group": "Utilities",
+                "openapi": "openapi.json",
+                "pages": [
+                  "GET /v1/health",
+                  "GET /v1/logo/{domain}"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "anchor": "Status",
+        "href": "https://status.rewardlayers.com",
+        "icon": "signal"
+      },
+      {
+        "anchor": "Support",
+        "href": "https://rewardlayers.com/contact",
+        "icon": "mail"
+      }
+    ]
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg",
+    "href": "https://rewardlayers.com"
+  },
+  "api": {
+    "openapi": "openapi.json",
+    "playground": {
+      "display": "interactive",
+      "proxy": false
+    },
+    "params": {
+      "expanded": "all"
+    },
+    "examples": {
+      "languages": [
+        "bash",
+        "python",
+        "javascript",
+        "go"
+      ],
+      "prefill": true,
+      "autogenerate": true
+    },
+    "mdx": {
+      "server": "https://api.rewardlayers.com",
+      "auth": {
+        "method": "bearer",
+        "name": "Authorization"
+      }
+    }
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Dashboard",
+        "href": "https://rewardlayers.com/dashboard"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Get API Key",
+      "href": "https://rewardlayers.com/dashboard/keys"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/rewardlayers"
+    },
+    "links": [
+      {
+        "header": "Product",
+        "items": [
+          {
+            "label": "Pricing",
+            "href": "https://rewardlayers.com/pricing"
+          },
+          {
+            "label": "Dashboard",
+            "href": "https://rewardlayers.com/dashboard"
+          },
+          {
+            "label": "Status",
+            "href": "https://status.rewardlayers.com"
+          }
+        ]
+      },
+      {
+        "header": "Resources",
+        "items": [
+          {
+            "label": "Documentation",
+            "href": "/introduction"
+          },
+          {
+            "label": "API Reference",
+            "href": "/api-reference"
+          },
+          {
+            "label": "Quickstart",
+            "href": "/quickstart"
+          }
+        ]
+      },
+      {
+        "header": "Legal",
+        "items": [
+          {
+            "label": "Terms of Service",
+            "href": "/legal/terms"
+          },
+          {
+            "label": "Privacy Policy",
+            "href": "/legal/privacy"
+          },
+          {
+            "label": "Contact",
+            "href": "https://rewardlayers.com/contact"
+          }
+        ]
+      }
+    ]
+  }
+}

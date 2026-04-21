@@ -1,0 +1,152 @@
+---
+title: Introduction
+description: Cashback & rewards intelligence for developers
+---
+
+# Welcome to RewardLayers
+
+RewardLayers is the cashback & rewards intelligence API — real-time rates, card-linked offers,
+gift card deals, and multi-layer stacking across **{{storeCount}} stores** and **{{portalCount}} portals**.
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '1.5rem', textAlign: 'center', margin: '1.5rem 0' }}>
+  <div>
+    <p style={{ fontSize: '1.75rem', fontWeight: 700, lineHeight: 1 }}>{{storeCount}}</p>
+    <p style={{ fontSize: '0.875rem', opacity: 0.7, marginTop: '0.25rem' }}>{{storeLabel}}</p>
+  </div>
+  <div>
+    <p style={{ fontSize: '1.75rem', fontWeight: 700, lineHeight: 1 }}>{{portalCount}}</p>
+    <p style={{ fontSize: '0.875rem', opacity: 0.7, marginTop: '0.25rem' }}>{{portalLabel}}</p>
+  </div>
+  <div>
+    <p style={{ fontSize: '1.75rem', fontWeight: 700, lineHeight: 1 }}>{{creditCardCount}}</p>
+    <p style={{ fontSize: '0.875rem', opacity: 0.7, marginTop: '0.25rem' }}>{{creditCardLabel}}</p>
+  </div>
+    <div>
+    <p style={{ fontSize: '1.75rem', fontWeight: 700, lineHeight: 1 }}>{{cloNetworkCount}}</p>
+    <p style={{ fontSize: '0.875rem', opacity: 0.7, marginTop: '0.25rem' }}>{{cloNetworkLabel}}</p>
+  </div>
+  <div>
+    <p style={{ fontSize: '1.75rem', fontWeight: 700, lineHeight: 1 }}>{{giftCardProviderCount}}</p>
+    <p style={{ fontSize: '0.875rem', opacity: 0.7, marginTop: '0.25rem' }}>{{giftCardProviderLabel}}</p>
+  </div>
+
+</div>
+
+## What you can build
+
+- **Browser extensions** that surface savings at checkout in real time
+- **Price comparison tools** with cashback and rewards data layered in
+- **Fintech and banking apps** with card-linked offer and reward optimization
+- **Affiliate and content sites** powered by live deal intelligence
+- **Enterprise platforms** integrating rewards data into loyalty systems and BI dashboards
+
+## Core concepts
+
+### Stores
+
+Every retailer in our database has a **slug** (e.g., `nike`, `amazon`, `bestbuy`). Use the
+[Store Search](/api-reference/stores/search-stores-by-name-or-domain) endpoint to find stores,
+then use the slug for all other lookups.
+
+### Rates (All tiers)
+
+Portal cashback rates from 50 shopping portals, updated continuously. Each rate includes the
+portal name, rate value, rate type (percent or fixed), and rate numeric value.
+
+### Stacks (Growth+)
+
+The stack endpoint returns the optimal multi-layer savings for a store:
+
+1. **Best portal cashback** — highest rate among 50 portals
+2. **Card-linked offers** — active CLO matches from card issuers
+3. **Gift card discount** — buy discounted gift cards to pay
+4. **Best credit card** — best card for the store's category (Growth+ with `meta.full`)
+
+The layers are independent and compound. For example, a store might offer
+8% portal cashback + 5% gift card discount + a card-linked offer — and the API
+returns the full breakdown with each layer's source, rate, and value.
+
+Pass a `cards` array to `POST /v1/stack` to compute a **personalized stack** live with your
+actual credit card portfolio instead of returning the theoretical optimum.
+
+### Portfolio Optimizer (Business+)
+
+`POST /v1/optimize` runs the personalized stack across many stores at once and returns which
+of your cards wins for each store — ideal for building "which card should I use where"
+dashboards without looping `/v1/stack` yourself.
+
+### Store Enrichment
+
+Beyond rates, the API provides rich store metadata (field depth varies by tier):
+
+- **Base metadata** (all tiers) — slug, name, domain, category, logo URL
+- **Full metadata** (Growth+) — tagline, description, primary product, keywords, merchant type
+- **Extended metadata** (Business+) — domains, sub-brands, store type, long-tail keywords
+- **Related stores** — similar retailers ranked by cashback rate, count varies by tier (3 / 10 / 20)
+- **Logo** — store logos via `/v1/logo/{domain}` (no auth required, usable in `<img>` tags)
+
+### Deal Signals (Business+)
+
+Real-time trend intelligence for each store:
+
+- **Deal score** and **heat tier** — quantified deal strength
+- **Days since rate change** — detect freshness of offers
+- **Max rate** and **rate type** — understand the ceiling
+
+### Reward Profiles (Business+)
+
+Full reward strategy breakdowns per store — cashback channel mix, archetype classification,
+and reward profile analysis. Useful for building recommendation engines.
+
+### Credit Cards (All tiers)
+
+Search and look up credit cards with base metadata — bank, processor, and card image.
+Growth+ tiers get bonus category breakdowns (e.g., "Groceries 5%, cap $10,000/year"),
+annual fee, reward type, and signup bonus details.
+
+`GET /v1/cards` also supports bonus-category filters: pass `earnsOn=Groceries&minRate=3`
+to discover cards that earn ≥3% on groceries. Each matched card is returned with a
+`matchedCategory` field showing the winning reward rate.
+
+### Gift Card History (Business+)
+
+`GET /v1/giftcards/{slug}/history` returns the chronological discount history for a gift card
+brand — sorted intervals, chart-ready history points, and 7d/30d/1yr duration-weighted
+baselines so you can detect whether a current discount is above or below its typical range.
+
+### AI agents (MCP)
+
+The [MCP server](/guides/mcp) at `POST /mcp` exposes every tool above to AI agents
+(Claude Desktop, Cursor, ChatGPT, and any MCP-compatible client) using your existing API key
+for auth, rate limits, and permissions.
+
+## Rate limits and caching
+
+Every API key has a per-minute request limit and monthly credit cap based on your tier.
+Endpoint groups (search, enrichment, compute, reference) also have independent per-minute caps.
+See the [Rate Limiting](/guides/rate-limiting) guide for full details.
+
+Rate and deal responses include a `validUntil` timestamp — cache the response until then to
+avoid unnecessary calls and stay within your limits.
+
+## Permissions
+
+Access to endpoints and fields is controlled by RBAC permissions tied to your tier.
+See [Tier Comparison](/guides/tier-comparison) for the full permission matrix.
+
+## Quick links
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Get your API key and make your first request in 2 minutes.
+  </Card>
+  <Card title="API Reference" icon="code" href="/api-reference">
+    Full endpoint documentation with interactive playground.
+  </Card>
+  <Card title="Authentication" icon="key" href="/guides/authentication">
+    How API key auth works and best practices.
+  </Card>
+  <Card title="Pricing" icon="credit-card" href="/guides/tier-comparison">
+    Compare tiers and find the right plan for your use case.
+  </Card>
+</CardGroup>
