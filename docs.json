@@ -176,7 +176,7 @@
       },
       {
         "anchor": "Status",
-        "href": "https://status.rewardlayers.com",
+        "href": "https://rewardlayers.instatus.com",
         "icon": "signal"
       },
       {
@@ -249,7 +249,7 @@
           },
           {
             "label": "Status",
-            "href": "https://status.rewardlayers.com"
+            "href": "https://rewardlayers.instatus.com"
           }
         ]
       },
