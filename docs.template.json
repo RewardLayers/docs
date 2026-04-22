@@ -150,7 +150,7 @@
       },
       {
         "anchor": "Status",
-        "href": "https://rewardlayers.instatus.com",
+        "href": "https://status.rewardlayers.com",
         "icon": "signal"
       },
       {
@@ -210,7 +210,7 @@
         "items": [
           { "label": "Pricing", "href": "https://rewardlayers.com/pricing" },
           { "label": "Dashboard", "href": "https://rewardlayers.com/dashboard" },
-          { "label": "Status", "href": "https://rewardlayers.instatus.com" }
+          { "label": "Status", "href": "https://status.rewardlayers.com" }
         ]
       },
       {

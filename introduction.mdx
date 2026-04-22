@@ -34,11 +34,13 @@ gift card deals, and multi-layer stacking across **{{storeCount}} stores** and *
 
 ## What you can build
 
-- **Browser extensions** that surface savings at checkout in real time
-- **Price comparison tools** with cashback and rewards data layered in
-- **Fintech and banking apps** with card-linked offer and reward optimization
-- **Affiliate and content sites** powered by live deal intelligence
-- **Enterprise platforms** integrating rewards data into loyalty systems and BI dashboards
+- **[Browser extensions](https://rewardlayers.com/blog/build-cashback-browser-extension)** that surface savings at checkout in real time
+- **[Price comparison tools](https://rewardlayers.com/blog/price-comparison-cashback-data)** with cashback and rewards data layered in
+- **[Fintech and banking apps](https://rewardlayers.com/blog/fintech-banking-rewards-api)** with card-linked offer and reward optimization
+- **[Affiliate and content sites](https://rewardlayers.com/blog/affiliate-content-deal-intelligence)** powered by live deal intelligence
+- **[AI agents](https://rewardlayers.com/blog/mcp-rewards-api-ai-agents)** that compute optimal savings conversationally via MCP
+- **[Data and analytics platforms](https://rewardlayers.com/blog/cashback-data-analytics-signals)** feeding rate signals into competitive monitoring and BI dashboards
+- **[Enterprise platforms](https://rewardlayers.com/blog/enterprise-rewards-integration)** integrating rewards data into loyalty systems and ERPs
 
 ## Core concepts
 
@@ -55,12 +57,12 @@ portal name, rate value, rate type (percent or fixed), and rate numeric value.
 
 ### Stacks (Growth+)
 
-The stack endpoint returns the optimal multi-layer savings for a store:
+The stack endpoint returns the optimal [multi-layer savings](https://rewardlayers.com/blog/cashback-stacking-explained) for a store:
 
-1. **Best portal cashback** — highest rate among 50 portals
-2. **Card-linked offers** — active CLO matches from card issuers
-3. **Gift card discount** — buy discounted gift cards to pay
-4. **Best credit card** — best card for the store's category (Growth+ with `meta.full`)
+1. **Best [portal cashback](https://rewardlayers.com/blog/shopping-portal-cashback-explained)** — highest rate among 50 portals
+2. **[Card-linked offers](https://rewardlayers.com/blog/card-linked-offers-api-guide)** — active CLO matches from card issuers
+3. **[Gift card discount](https://rewardlayers.com/blog/gift-card-discounts-stacking)** — buy discounted gift cards to pay
+4. **Best [credit card](https://rewardlayers.com/blog/credit-card-bonus-categories-explained)** — best card for the store's category (Growth+ with `meta.full`)
 
 The layers are independent and compound. For example, a store might offer
 8% portal cashback + 5% gift card discount + a card-linked offer — and the API
@@ -87,7 +89,7 @@ Beyond rates, the API provides rich store metadata (field depth varies by tier):
 
 ### Deal Signals (Business+)
 
-Real-time trend intelligence for each store:
+Real-time trend intelligence for each store ([learn more](https://rewardlayers.com/blog/store-enrichment-metadata-signals)):
 
 - **Deal score** and **heat tier** — quantified deal strength
 - **Days since rate change** — detect freshness of offers

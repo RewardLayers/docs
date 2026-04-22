@@ -19,12 +19,12 @@ const env = Object.fromEntries(
 
 const SITE_URL = env.SITE_URL
 const API_URL = env.API_URL
-const STATUS_URL = env.STATUS_URL || 'https://rewardlayers.instatus.com'
+const STATUS_URL = env.STATUS_URL || 'https://status.rewardlayers.com'
 
 // SSOT: these must match rewardlayers-api/shared/constants.ts
 const PROD_SITE = 'https://rewardlayers.com'
 const PROD_API = 'https://api.rewardlayers.com'
-const PROD_STATUS = 'https://rewardlayers.instatus.com'
+const PROD_STATUS = 'https://status.rewardlayers.com'
 
 const raw = readFileSync(resolve(root, 'docs.template.json'), 'utf-8')
 const patched = raw
